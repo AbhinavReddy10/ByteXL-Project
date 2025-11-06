@@ -1,0 +1,1 @@
+import React,{useState}from'react';export default function Quote(){const[q,setQ]=useState(null);async function go(){const r=await fetch('http://localhost:4000/quote');setQ(await r.json());}return<div><button onClick={go}>New Quote</button><pre>{q&&JSON.stringify(q,null,2)}</pre></div>}
